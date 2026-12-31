@@ -14,7 +14,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [mode, setMode] = useState("chat");
   const [isListening, setIsListening] = useState(false);
-  const [videoFile, setVideoFile] = useState(null);
+  const [, setVideoFile] = useState(null);
   const [videoPreview, setVideoPreview] = useState("");
   const [loadingText, setLoadingText] = useState("");
   const [videoMode, setVideoMode] = useState("text");
@@ -285,6 +285,7 @@ function App() {
 
     window.addEventListener("keydown", handleShortcuts);
     return () => window.removeEventListener("keydown", handleShortcuts);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // SAVE CHAT HISTORY
@@ -461,6 +462,7 @@ function App() {
   };
 
   // EXPLORE TOOL ACTION
+  // eslint-disable-next-line no-unused-vars
   const openTool = (toolName, instruction) => {
     setMode("chat");
     setMessage(`${instruction}\n\n`);
@@ -2530,7 +2532,7 @@ function App() {
                         <div className="uploaded-chat-image">
                           <img
                             src={msg.uploadedImage}
-                            alt="Image uploaded to NEXORA"
+                            alt="Uploaded to NEXORA"
                           />
                         </div>
                       )}
