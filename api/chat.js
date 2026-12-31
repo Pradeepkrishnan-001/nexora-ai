@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -104,9 +104,11 @@ export default async function handler(req, res) {
       parts: currentParts,
     });
 
-    const ai = new GoogleGenAI({
-      apiKey: process.env.GEMINI_API_KEY,
-    });
+    const { GoogleGenAI } = await import("@google/genai/node");
+
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+});
 
     let response;
 
